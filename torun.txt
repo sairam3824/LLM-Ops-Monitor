@@ -1,0 +1,35 @@
+LLM Ops Monitor local run guide
+================================
+
+1. Copy environment file
+cp .env.example .env
+
+2. Start infra
+docker compose up -d
+
+3. Install JavaScript dependencies
+pnpm install
+
+4. Start the Next.js dashboard
+pnpm dev
+
+5. Start the FastAPI ingest service in a second terminal
+uv run --directory services/ingest uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+6. Seed realistic sample traffic in a third terminal
+uv run --directory services/ingest python -m app.scripts.seed_traffic
+
+Open the application
+http://localhost:3000
+
+Demo login for local development
+email: demo@llmops.local
+password: demo1234
+
+Optional services
+Grafana: http://localhost:3001
+Ingest health: http://127.0.0.1:8000/health
+
+Production note
+Set DEMO_AUTH_ENABLED=false and NEXT_PUBLIC_DEMO_AUTH_ENABLED=false outside local development.
+Use a strong AUTH_SECRET in production.
