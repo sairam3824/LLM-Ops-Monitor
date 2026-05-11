@@ -1,0 +1,18 @@
+{
+  "name": "llm-ops-monitor",
+  "private": true,
+  "packageManager": "pnpm@10.8.1",
+  "scripts": {
+    "dev": "pnpm --filter @llmops/web dev",
+    "build": "pnpm --filter @llmops/shared build && pnpm --filter @llmops/web build",
+    "lint": "pnpm --filter @llmops/shared lint && pnpm --filter @llmops/web lint",
+    "test": "pnpm --filter @llmops/shared test && pnpm --filter @llmops/web test",
+    "test:e2e": "pnpm --filter @llmops/web test:e2e",
+    "worker": "pnpm --filter @llmops/web worker",
+    "bootstrap": "bash ./scripts/bootstrap.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
+

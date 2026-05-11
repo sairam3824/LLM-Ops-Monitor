@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+.venv
+__pycache__
+*.pyc
+
+# Build artifacts
+.next
+.turbo
+dist
+coverage
+
+# Test artifacts
+playwright-report
+test-results
+.pytest_cache
+.ruff_cache
+
+# Environment
+.env
+.env.local
+.env.production
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Secrets (never commit)
+*.pem
+*.key
+credentials.json
