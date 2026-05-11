@@ -1,0 +1,44 @@
+[
+  {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "inputCostPer1k": 0.00015,
+    "outputCostPer1k": 0.0006,
+    "effectiveFrom": "2025-07-01"
+  },
+  {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "inputCostPer1k": 0.0025,
+    "outputCostPer1k": 0.01,
+    "effectiveFrom": "2025-07-01"
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-3.5-sonnet",
+    "inputCostPer1k": 0.003,
+    "outputCostPer1k": 0.015,
+    "effectiveFrom": "2025-07-01"
+  },
+  {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4",
+    "inputCostPer1k": 0.003,
+    "outputCostPer1k": 0.015,
+    "effectiveFrom": "2025-07-01"
+  },
+  {
+    "provider": "google",
+    "model": "gemini-2.0-flash",
+    "inputCostPer1k": 0.00035,
+    "outputCostPer1k": 0.00105,
+    "effectiveFrom": "2025-07-01"
+  },
+  {
+    "provider": "meta",
+    "model": "llama-3.1-70b-instruct",
+    "inputCostPer1k": 0.0009,
+    "outputCostPer1k": 0.0009,
+    "effectiveFrom": "2025-07-01"
+  }
+]

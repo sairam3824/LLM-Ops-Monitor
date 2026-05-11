@@ -1,0 +1,128 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "llmops-clickhouse"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "format": 1,
+          "query": "SELECT minute AS time, sum(requests) AS requests FROM llmops.metrics_minute_rollup WHERE minute >= now() - INTERVAL 6 HOUR GROUP BY minute ORDER BY minute"
+        }
+      ],
+      "title": "Requests / minute",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "llmops-clickhouse"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "format": 1,
+          "query": "SELECT minute AS time, avg(latency_p95) AS latency_p95 FROM llmops.metrics_minute_rollup WHERE minute >= now() - INTERVAL 6 HOUR GROUP BY minute ORDER BY minute"
+        }
+      ],
+      "title": "Latency p95",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "llmops-clickhouse"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "targets": [
+        {
+          "format": 1,
+          "query": "SELECT minute AS time, round(sum(total_cost), 4) AS spend FROM llmops.metrics_minute_rollup WHERE minute >= now() - INTERVAL 6 HOUR GROUP BY minute ORDER BY minute"
+        }
+      ],
+      "title": "Cost burn",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "llmops-clickhouse"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "id": 4,
+      "targets": [
+        {
+          "format": 1,
+          "query": "SELECT deployment_id AS deployment, sum(errors) AS errors FROM llmops.metrics_minute_rollup WHERE minute >= now() - INTERVAL 6 HOUR GROUP BY deployment_id ORDER BY errors DESC LIMIT 10"
+        }
+      ],
+      "title": "Top erroring deployments",
+      "type": "barchart"
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["llmops"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "title": "LLM Ops Overview",
+  "uid": "llmops-overview",
+  "version": 1
+}

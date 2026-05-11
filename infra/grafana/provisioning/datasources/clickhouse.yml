@@ -1,0 +1,16 @@
+apiVersion: 1
+
+datasources:
+  - name: LLMOps ClickHouse
+    uid: llmops-clickhouse
+    type: grafana-clickhouse-datasource
+    access: proxy
+    isDefault: true
+    jsonData:
+      defaultDatabase: llmops
+      host: clickhouse
+      port: 8123
+      username: default
+      protocol: http
+    secureJsonData: {}
+
