@@ -1,8 +1,5 @@
 # LLM Ops Monitor
 
-[![CI](https://github.com/your-org/llm-ops-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/llm-ops-monitor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-
 Production-grade observability platform for LLM-powered applications. Monitor throughput, latency, cost, quality, prompt drift, and hallucination signals across your entire AI estate from a single dashboard.
 
 ---
